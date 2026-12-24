@@ -1224,10 +1224,11 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), 0 0 32px rgba(255, 228, 140, 0.78);
     }
 
-    /* ================= SCENE 3: 3D FLOATING WISHES & PHOTOS UNIVERSE ================= */
+    /* ================= SCENE 3: 3D FLOATING WISHES & PHOTOS UNIVERSE (MOBILE 60FPS) ================= */
     #sceneUniverse {
       overflow: hidden;
       background: radial-gradient(circle at 50% 45%, #c70924 0%, #960419 52%, #52000c 100%);
+      contain: strict;
     }
 
     .snow-drip-top {
@@ -1235,19 +1236,18 @@
       top: -2px;
       left: 0;
       width: 100%;
-      height: clamp(60px, 11.5vw, 102px);
+      height: clamp(58px, 11vw, 96px);
       z-index: 25;
       pointer-events: none;
-      filter: drop-shadow(0 6px 14px rgba(100, 0, 15, 0.45));
     }
 
     #universeStage {
       position: absolute;
       inset: 0;
-      perspective: 1000px;
       overflow: hidden;
       cursor: grab;
       touch-action: none;
+      contain: layout style paint;
     }
     #universeStage:active { cursor: grabbing; }
 
@@ -1255,8 +1255,10 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      will-change: transform, opacity, filter;
       transform-origin: center center;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      contain: layout style;
     }
 
     .u-wish {
@@ -1265,70 +1267,77 @@
       font-weight: 700;
       font-size: clamp(0.86rem, 1.38vw, 1.18rem);
       color: #ffffff;
-      text-shadow:
-        0 0 10px rgba(255, 255, 255, 0.96),
-        0 0 24px rgba(255, 190, 195, 0.78),
-        0 2px 10px rgba(72, 0, 12, 0.88);
+      text-shadow: 0 2px 8px rgba(68, 0, 12, 0.9), 0 0 12px rgba(255, 224, 210, 0.65);
       pointer-events: none;
       letter-spacing: 0.2px;
     }
     .u-wish.gold-wish {
       color: #fff6cf;
-      text-shadow:
-        0 0 12px rgba(255, 224, 130, 0.98),
-        0 0 28px rgba(255, 180, 70, 0.75),
-        0 2px 10px rgba(72, 0, 12, 0.88);
+      text-shadow: 0 2px 8px rgba(68, 0, 12, 0.9), 0 0 14px rgba(255, 215, 115, 0.72);
     }
     .u-wish.hero-wish {
       font-size: clamp(1.02rem, 1.72vw, 1.44rem);
-    }
-    @media (max-width: 839px) {
-      .u-wish { font-size: clamp(0.76rem, 3.1vw, 0.98rem); }
-      .u-wish.hero-wish { font-size: clamp(0.9rem, 3.6vw, 1.14rem); }
     }
 
     .u-photo {
       width: clamp(98px, 11.8vw, 152px);
       aspect-ratio: 3 / 3.55;
-      border-radius: 14px;
-      padding: 4.5px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(255, 224, 175, 0.48));
-      box-shadow: 0 12px 34px rgba(45, 0, 8, 0.62), 0 0 26px rgba(255, 238, 205, 0.46);
+      border-radius: 13px;
+      padding: 4px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(255, 224, 175, 0.56));
+      box-shadow: 0 10px 24px rgba(36, 0, 6, 0.52);
       cursor: pointer;
-      transition: box-shadow 0.3s ease;
-    }
-    @media (max-width: 839px) {
-      .u-photo { width: clamp(78px, 21vw, 112px); }
     }
     .u-photo:hover {
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), 0 0 42px rgba(255, 245, 188, 1);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.66), 0 0 22px rgba(255, 242, 180, 0.85);
     }
     .u-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: center 22%;
-      border-radius: 10px;
+      border-radius: 9px;
       display: block;
       pointer-events: none;
     }
 
     .u-flake {
       pointer-events: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
-    }
-    .u-flake svg {
       display: block;
+    }
+    .u-flake img {
       width: 100%;
       height: 100%;
+      display: block;
+      pointer-events: none;
     }
+
     .u-bokeh {
       border-radius: 50%;
       pointer-events: none;
-      background: radial-gradient(circle, rgba(255, 242, 208, 0.72) 0%, rgba(255, 205, 175, 0.25) 48%, rgba(255, 180, 140, 0) 75%);
+      background: radial-gradient(circle, rgba(255, 242, 208, 0.42) 0%, rgba(255, 205, 175, 0.14) 48%, rgba(255, 180, 140, 0) 74%);
+    }
+
+    @media (max-width: 839px) {
+      .u-wish {
+        font-size: clamp(0.76rem, 3.05vw, 0.96rem);
+        text-shadow: 0 1px 5px rgba(60, 0, 10, 0.88), 0 0 6px rgba(255, 224, 200, 0.42);
+      }
+      .u-wish.gold-wish {
+        text-shadow: 0 1px 5px rgba(60, 0, 10, 0.88), 0 0 7px rgba(255, 212, 120, 0.48);
+      }
+      .u-wish.hero-wish {
+        font-size: clamp(0.88rem, 3.55vw, 1.12rem);
+      }
+      .u-photo {
+        width: clamp(78px, 21vw, 112px);
+        padding: 3.5px;
+        border-radius: 12px;
+        box-shadow: 0 6px 14px rgba(32, 0, 6, 0.44);
+      }
+      .u-photo img {
+        border-radius: 8.5px;
+      }
     }
 
     /* ================= SPATIAL PHOTO FOCUS LIGHTBOX ================= */
@@ -1376,6 +1385,29 @@
       border-radius: 14px;
       display: block;
     }
+    #audioToast {
+      position: fixed;
+      top: calc(56px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 90;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(32, 3, 10, 0.9);
+      border: 1px solid rgba(255, 224, 145, 0.52);
+      color: #fff6cf;
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #audioToast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     .lightbox-caption {
       text-align: center;
       margin-top: 12px;
@@ -1595,6 +1627,7 @@
     <!-- SCENE 3: 3D FLOATING WISHES & PHOTOS UNIVERSE -->
     <section id="sceneUniverse" class="scene">
       <svg class="snow-drip-top" viewBox="0 0 1200 130" preserveAspectRatio="none">
+        <path d="M0,0 L1200,0 L1200,53 C1178,53 1175,100 1152,100 C1128,100 1124,46 1094,46 C1065,46 1062,116 1034,116 C1006,116 1004,56 972,56 C944,56 942,92 918,92 C894,92 892,43 858,43 C828,43 824,104 798,104 C772,104 768,50 735,50 C704,50 702,123 674,123 C646,123 642,54 608,54 C580,54 575,96 548,96 C520,96 518,44 485,44 C454,44 452,110 424,110 C396,110 394,53 362,53 C332,53 328,98 302,98 C276,98 272,46 240,46 C210,46 206,120 178,120 C150,120 146,52 114,52 C86,52 82,94 56,94 C30,94 24,50 0,56 Z" fill="rgba(75,0,12,0.32)"/>
         <path d="M0,0 L1200,0 L1200,45 C1178,45 1175,92 1152,92 C1128,92 1124,38 1094,38 C1065,38 1062,108 1034,108 C1006,108 1004,48 972,48 C944,48 942,84 918,84 C894,84 892,35 858,35 C828,35 824,96 798,96 C772,96 768,42 735,42 C704,42 702,115 674,115 C646,115 642,46 608,46 C580,46 575,88 548,88 C520,88 518,36 485,36 C454,36 452,102 424,102 C396,102 394,45 362,45 C332,45 328,90 302,90 C276,90 272,38 240,38 C210,38 206,112 178,112 C150,112 146,44 114,44 C86,44 82,86 56,86 C30,86 24,42 0,48 Z" fill="#ffffff"/>
       </svg>
       <div id="universeStage"></div>
@@ -1655,7 +1688,8 @@
     </div>
   </div>
 
-  <audio id="bgAudio" loop preload="auto"></audio>
+  <div id="audioToast" role="status" aria-live="polite"></div>
+  <audio id="bgAudio" loop playsinline webkit-playsinline preload="auto"></audio>
 
   <script>
     /* =========================================================================
@@ -2102,89 +2136,259 @@
     /* =========================================================================
        1. HỆ THỐNG ÂM THANH
     ========================================================================= */
+    const audioToast = document.getElementById("audioToast");
+    let audioToastTimer = null;
+    function showAudioToast(msg, ms = 2600) {
+      if (!audioToast) return;
+      audioToast.textContent = msg;
+      audioToast.classList.add("show");
+      clearTimeout(audioToastTimer);
+      audioToastTimer = setTimeout(() => audioToast.classList.remove("show"), ms);
+    }
+
     const SoundFX = (() => {
       let ctx = null;
       let playing = false;
-      let timer = null;
-      let step = 0;
+      let builtInWavUrl = null;
+      let usingFallback = false;
+      let unlocked = false;
       const bgAudio = document.getElementById("bgAudio");
-      const hasCustomMp3 = Boolean(CONFIG.musicUrl && CONFIG.musicUrl.trim());
-      if (hasCustomMp3) bgAudio.src = CONFIG.musicUrl.trim();
+      const customUrl = CONFIG.musicUrl && CONFIG.musicUrl.trim() ? CONFIG.musicUrl.trim() : "";
 
+      // "We Wish You a Merry Christmas" melody (Hz, duration ms)
       const melody = [
-        [293.66, 320], [392.00, 320], [392.00, 170], [440.00, 170], [392.00, 170], [369.99, 170],
-        [329.63, 320], [329.63, 320], [329.63, 320], [440.00, 320], [440.00, 170], [493.88, 170],
-        [440.00, 170], [392.00, 170], [369.99, 320], [293.66, 320], [293.66, 320], [493.88, 320],
-        [493.88, 170], [523.25, 170], [493.88, 170], [440.00, 170], [392.00, 320], [329.63, 320],
-        [293.66, 170], [293.66, 170], [329.63, 320], [440.00, 320], [369.99, 320], [392.00, 620]
+        [293.66, 330], [392.00, 330], [392.00, 175], [440.00, 175], [392.00, 175], [369.99, 175],
+        [329.63, 330], [329.63, 330], [329.63, 330], [440.00, 330], [440.00, 175], [493.88, 175],
+        [440.00, 175], [392.00, 175], [369.99, 330], [293.66, 330], [293.66, 330], [493.88, 330],
+        [493.88, 175], [523.25, 175], [493.88, 175], [440.00, 175], [392.00, 330], [329.63, 330],
+        [293.66, 175], [293.66, 175], [329.63, 330], [440.00, 330], [369.99, 330], [392.00, 680]
       ];
 
-      function init() {
-        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-        if (ctx.state === "suspended") ctx.resume();
+      // Synthesize a warm music-box WAV Blob URL so HTML5 audio plays reliably on iPhone
+      // (bypasses the iOS Ring/Silent switch & avoids setTimeout background throttling!)
+      function getBuiltInWavUrl() {
+        if (builtInWavUrl) return builtInWavUrl;
+        const sr = 16000;
+        let totalSec = 0.65;
+        for (const [, d] of melody) totalSec += (d * 1.12) / 1000;
+        const nSamples = Math.floor(sr * totalSec);
+        const samples = new Float32Array(nSamples);
+        const fadeLen = Math.floor(sr * 0.16);
+        const twoPi = Math.PI * 2;
+
+        let cursor = 0;
+        for (const [freq, durMs] of melody) {
+          const stepSec = (durMs * 1.12) / 1000;
+          const noteSec = durMs / 1000 + 0.36;
+          const startI = Math.floor(cursor * sr);
+          const endI = Math.min(nSamples, startI + Math.floor(noteSec * sr));
+          const fHi = freq * 2;
+          const fBell = freq * 4;
+          for (let i = startI; i < endI; i++) {
+            const t = (i - startI) / sr;
+            const attack = t < 0.006 ? t / 0.006 : 1;
+            let v =
+              0.46 * Math.sin(twoPi * fHi * t) * Math.exp(-t * 4.2) +
+              0.34 * Math.sin(twoPi * freq * t) * Math.exp(-t * 3.1) +
+              0.14 * Math.sin(twoPi * fBell * t) * Math.exp(-t * 9.5);
+            v *= attack;
+            if (i > nSamples - fadeLen) v *= (nSamples - i) / fadeLen;
+            samples[i] += v;
+          }
+          cursor += stepSec;
+        }
+
+        let peak = 0;
+        for (let i = 0; i < nSamples; i++) {
+          const a = Math.abs(samples[i]);
+          if (a > peak) peak = a;
+        }
+        const gain = peak > 0 ? 0.78 / peak : 1;
+
+        const dataSize = nSamples * 2;
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+        const writeStr = (off, str) => {
+          for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i));
+        };
+        writeStr(0, "RIFF");
+        view.setUint32(4, 36 + dataSize, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, 1, true);
+        view.setUint32(24, sr, true);
+        view.setUint32(28, sr * 2, true);
+        view.setUint16(32, 2, true);
+        view.setUint16(34, 16, true);
+        writeStr(36, "data");
+        view.setUint32(40, dataSize, true);
+
+        let offset = 44;
+        for (let i = 0; i < nSamples; i++) {
+          const s = Math.max(-1, Math.min(1, samples[i] * gain));
+          view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          offset += 2;
+        }
+        builtInWavUrl = URL.createObjectURL(new Blob([buffer], { type: "audio/wav" }));
+        return builtInWavUrl;
       }
 
-      function chime(freq = 880, dur = 0.45, vol = 0.07) {
+      function preparePlaybackSession() {
         try {
-          init();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, ctx.currentTime);
-          gain.gain.setValueAtTime(vol, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + dur);
+          if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+            navigator.audioSession.type = "playback";
+          }
+        } catch (_) {}
+      }
+
+      function ensureBgSrc() {
+        if (customUrl && !usingFallback) {
+          if (!bgAudio.getAttribute("src")) bgAudio.src = customUrl;
+        } else {
+          const wav = getBuiltInWavUrl();
+          if (bgAudio.src !== wav) bgAudio.src = wav;
+        }
+        bgAudio.volume = 0.75;
+      }
+
+      bgAudio.addEventListener("error", () => {
+        if (customUrl && !usingFallback) {
+          usingFallback = true;
+          bgAudio.src = getBuiltInWavUrl();
+          bgAudio.load();
+          if (playing) bgAudio.play().catch(() => {});
+        }
+      });
+
+      setTimeout(() => {
+        try {
+          if (!customUrl) ensureBgSrc();
+        } catch (_) {}
+      }, 350);
+
+      function initCtx() {
+        preparePlaybackSession();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!ctx) ctx = new AudioCtx();
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        if (!unlocked && ctx) {
+          try {
+            const b = ctx.createBuffer(1, 1, 22050);
+            const src = ctx.createBufferSource();
+            src.buffer = b;
+            src.connect(ctx.destination);
+            src.start(0);
+            unlocked = true;
+          } catch (_) {}
+        }
+        return ctx;
+      }
+
+      function chime(freq = 880, dur = 0.45, vol = 0.1) {
+        try {
+          const ac = initCtx();
+          if (!ac) return;
+          const fire = () => {
+            try {
+              const osc = ac.createOscillator();
+              const gain = ac.createGain();
+              osc.type = "sine";
+              osc.frequency.setValueAtTime(freq, ac.currentTime);
+              gain.gain.setValueAtTime(0.0001, ac.currentTime);
+              gain.gain.linearRampToValueAtTime(vol, ac.currentTime + 0.01);
+              gain.gain.exponentialRampToValueAtTime(0.0008, ac.currentTime + dur);
+              osc.connect(gain);
+              gain.connect(ac.destination);
+              osc.start();
+              osc.stop(ac.currentTime + dur + 0.02);
+            } catch (_) {}
+          };
+          if (ac.state === "suspended") ac.resume().then(fire).catch(() => {});
+          else fire();
         } catch (_) {}
       }
 
       function giftPopSound() {
-        chime(523.25, 0.25, 0.08);
-        setTimeout(() => chime(659.25, 0.28, 0.08), 80);
-        setTimeout(() => chime(783.99, 0.35, 0.09), 160);
-        setTimeout(() => chime(1046.5, 0.55, 0.09), 240);
+        chime(523.25, 0.25, 0.1);
+        setTimeout(() => chime(659.25, 0.28, 0.1), 80);
+        setTimeout(() => chime(783.99, 0.35, 0.11), 160);
+        setTimeout(() => chime(1046.5, 0.55, 0.11), 240);
       }
 
       function warpWhoosh() {
         try {
-          init();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
+          const ac = initCtx();
+          if (!ac || ac.state !== "running") return;
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(180, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.34);
-          gain.gain.setValueAtTime(0.055, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.38);
+          osc.frequency.setValueAtTime(180, ac.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(660, ac.currentTime + 0.32);
+          gain.gain.setValueAtTime(0.07, ac.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.36);
           osc.connect(gain);
-          gain.connect(ctx.destination);
+          gain.connect(ac.destination);
           osc.start();
-          osc.stop(ctx.currentTime + 0.4);
+          osc.stop(ac.currentTime + 0.38);
         } catch (_) {}
       }
 
-      function loopMusic() {
-        if (!playing || hasCustomMp3) return;
-        const [freq, dur] = melody[step % melody.length];
-        chime(freq * 2, dur / 1000 + 0.24, 0.045);
-        chime(freq, dur / 1000 + 0.32, 0.032);
-        step++;
-        timer = setTimeout(loopMusic, dur * 1.15);
+      function syncBtnUi(on) {
+        const btn = document.getElementById("btnMusic");
+        if (!btn) return;
+        btn.textContent = on ? "🔊" : "🔇";
+        btn.classList.toggle("active", on);
       }
 
       function toggle() {
-        init();
-        playing = !playing;
-        if (hasCustomMp3) {
-          if (playing) bgAudio.play().catch(() => {});
-          else bgAudio.pause();
-        } else {
-          if (playing) loopMusic();
-          else clearTimeout(timer);
+        preparePlaybackSession();
+        initCtx();
+        if (playing) {
+          playing = false;
+          bgAudio.pause();
+          syncBtnUi(false);
+          return false;
         }
-        return playing;
+        ensureBgSrc();
+        playing = true;
+        syncBtnUi(true);
+        const p = bgAudio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            playing = true;
+            syncBtnUi(true);
+          }).catch(() => {
+            if (customUrl && !usingFallback) {
+              usingFallback = true;
+              bgAudio.src = getBuiltInWavUrl();
+              bgAudio.play().then(() => {
+                playing = true;
+                syncBtnUi(true);
+              }).catch(() => {
+                playing = false;
+                syncBtnUi(false);
+                showAudioToast("Chạm lại vào nút 🔇 để bật nhạc nhé!");
+              });
+            } else {
+              playing = false;
+              syncBtnUi(false);
+              showAudioToast("Chạm lại vào nút 🔇 để bật nhạc nhé!");
+            }
+          });
+        }
+        return true;
       }
+
+      const unlockOnce = () => {
+        initCtx();
+        document.removeEventListener("touchstart", unlockOnce);
+        document.removeEventListener("pointerdown", unlockOnce);
+      };
+      document.addEventListener("touchstart", unlockOnce, { passive: true });
+      document.addEventListener("pointerdown", unlockOnce, { passive: true });
 
       return { chime, giftPopSound, warpWhoosh, toggle };
     })();
@@ -2197,7 +2401,7 @@
     let bgW = 0, bgH = 0;
 
     function resizeBg() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 840 ? 1.5 : 2);
       bgW = window.innerWidth;
       bgH = window.innerHeight;
       bgCanvas.width = bgW * dpr;
@@ -2218,9 +2422,13 @@
       dy: Math.random() * 0.45 + 0.16
     }));
 
+    let lastBgTime = performance.now();
     function animateBgSpace(now) {
-      bgCtx.clearRect(0, 0, bgW, bgH);
-      warpSpeed += (targetWarpSpeed - warpSpeed) * 0.08;
+      const dtScale = Math.min(3, Math.max(0.4, ((now || performance.now()) - lastBgTime) / 16.67));
+      lastBgTime = now || performance.now();
+      if (currentScene !== "universe") {
+        bgCtx.clearRect(0, 0, bgW, bgH);
+        warpSpeed += (targetWarpSpeed - warpSpeed) * (0.08 * dtScale);
       const cx = bgW / 2, cy = bgH / 2, fov = 560;
       const tSec = (now || 0) * 0.0025;
 
@@ -2231,9 +2439,9 @@
 
       for (const p of spaceStars) {
         const prevZ = p.z;
-        p.z -= 1.65 * warpSpeed;
-        p.y += p.dy;
-        p.x += p.dx;
+        p.z -= 1.65 * warpSpeed * dtScale;
+        p.y += p.dy * dtScale;
+        p.x += p.dx * dtScale;
 
         if (p.z < 30 || p.y > 900) {
           p.x = (Math.random() - 0.5) * 1900;
@@ -2269,6 +2477,7 @@
             : `rgba(255, 255, 255, ${alpha * 0.82})`;
           bgCtx.fill();
         }
+      }
       }
       requestAnimationFrame(animateBgSpace);
     }
@@ -3010,7 +3219,7 @@
     let treeW = 540, treeH = 800;
     function resizeTreeCanvas() {
       const rect = treeCanvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 840 ? 1.5 : 2);
       treeW = rect.width || 480;
       treeH = rect.height || 720;
       treeCanvas.width = treeW * dpr;
@@ -3428,7 +3637,7 @@
       SoundFX.chime(784, 0.45, 0.07);
       treeCardHotspot.classList.add("launching");
       spatialWorld.style.transform = "scale(1.26) translateZ(120px)";
-      spatialWorld.style.filter = "blur(3.5px) brightness(0.88)";
+      spatialWorld.style.filter = window.innerWidth < 840 ? "brightness(0.8)" : "blur(3.5px) brightness(0.88)";
 
       setTimeout(() => {
         card3DStage.classList.remove("is-flipped");
@@ -3520,7 +3729,7 @@
     buildGallery();
 
     /* =========================================================================
-       7. SCENE 3: KHÔNG GIAN LỜI CHÚC, ẢNH & HOA TUYẾT 3D DÀY ĐẶC
+       7. SCENE 3: KHÔNG GIAN LỜI CHÚC, ẢNH & HOA TUYẾT 3D (TỐI ƯU 60FPS MOBILE)
     ========================================================================= */
     const universeStage = document.getElementById("universeStage");
     const universeNodes = [];
@@ -3528,38 +3737,67 @@
     let uDragging = false, uLastX = 0, uLastY = 0;
     let photoCursor = 0, wishCursor = 0;
     let lastUniverseMode = null;
+    let lastUniverseW = 0;
+    let lastUTime = performance.now();
 
     const U_FOV = 720;
     const U_Z_MIN = -1760;
     const U_Z_MAX = 460;
     const U_Z_SPAN = U_Z_MAX - U_Z_MIN;
-    const U_SPEED = 1.9;
+    const U_SPEED = 1.85;
 
     const SNOWFLAKE_SVGS = [
-      // Lacy 6-pointed crystal snowflake
-      `<svg viewBox="0 0 64 64" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="2.4" stroke-linecap="round">
-        <g transform="translate(32,32)">
-          <path d="M0-26V26M-22.5-13L22.5 13M-22.5 13L22.5-13"/>
-          <path d="M-6-18L0-12L6-18M-6 18L0 12L6 18M12-13L10-5L18-4M-12 13L-10 5L-18 4M-12-13L-10-5L-18-4M12 13L10 5L18 4"/>
-          <circle r="4.5" fill="rgba(255,255,255,0.85)" stroke="none"/>
-        </g>
-      </svg>`,
-      // Delicate diamond-branch star snowflake
-      `<svg viewBox="0 0 64 64" fill="none" stroke="rgba(255,252,245,0.92)" stroke-width="2.2" stroke-linecap="round">
-        <g transform="translate(32,32)">
-          <path d="M0-27V27M-27 0H27M-19-19L19 19M-19 19L19-19"/>
-          <path d="M-5-20L0-14L5-20M-5 20L0 14L5 20M-20-5L-14 0L-20 5M20-5L14 0L20 5"/>
-          <circle r="3.5" fill="#fff"/>
-        </g>
-      </svg>`,
-      // Soft sparkling 8-ray glint
-      `<svg viewBox="0 0 64 64" fill="rgba(255,255,255,0.92)">
-        <g transform="translate(32,32)">
-          <path d="M0-24L3.5-4L24 0L3.5 4L0 24L-3.5 4L-24 0L-3.5-4Z"/>
-          <path d="M-12-12L-2-1L12-12L1-2L12 12L2 1L-12 12L-1 2Z" opacity="0.72"/>
-        </g>
-      </svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="2.6" stroke-linecap="round"><g transform="translate(32,32)"><path d="M0-26V26M-22.5-13L22.5 13M-22.5 13L22.5-13"/><path d="M-6-18L0-12L6-18M-6 18L0 12L6 18M12-13L10-5L18-4M-12 13L-10 5L-18 4M-12-13L-10-5L-18-4M12 13L10 5L18 4"/><circle r="4.5" fill="rgba(255,255,255,0.9)" stroke="none"/></g></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" stroke="rgba(255,252,245,0.94)" stroke-width="2.4" stroke-linecap="round"><g transform="translate(32,32)"><path d="M0-27V27M-27 0H27M-19-19L19 19M-19 19L19-19"/><path d="M-5-20L0-14L5-20M-5 20L0 14L5 20M-20-5L-14 0L-20 5M20-5L14 0L20 5"/><circle r="3.6" fill="#fff"/></g></svg>`,
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="rgba(255,255,255,0.94)"><g transform="translate(32,32)"><path d="M0-24L3.5-4L24 0L3.5 4L0 24L-3.5 4L-24 0L-3.5-4Z"/><path d="M-12-12L-2-1L12-12L1-2L12 12L2 1L-12 12L-1 2Z" opacity="0.72"/></g></svg>`
     ];
+    const SNOWFLAKE_SRCS = SNOWFLAKE_SVGS.map(svg => "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg));
+
+    // Downscale high-res phone photos ONCE to ~280-380px thumbnails for 3D floating cards
+    // (cuts mobile GPU texture memory ~90%+ while Lightbox keeps full-resolution original!)
+    const THUMB_MAP = new Map();
+    let thumbsPrepared = false;
+    function prepareUniverseThumbs() {
+      if (thumbsPrepared) return;
+      thumbsPrepared = true;
+      const maxDim = window.innerWidth < 840 ? 280 : 380;
+      RESOLVED_PHOTOS.forEach((p) => {
+        if (!p.src || p.src.startsWith("data:image/svg+xml")) {
+          THUMB_MAP.set(p.src, p.src);
+          return;
+        }
+        const loader = new Image();
+        loader.decoding = "async";
+        loader.onload = () => {
+          const nw = loader.naturalWidth, nh = loader.naturalHeight;
+          if (!nw || !nh || (nw <= maxDim && nh <= maxDim)) {
+            THUMB_MAP.set(p.src, p.src);
+            return;
+          }
+          try {
+            const ratio = Math.min(maxDim / nw, maxDim / nh);
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(nw * ratio));
+            c.height = Math.max(1, Math.round(nh * ratio));
+            c.getContext("2d").drawImage(loader, 0, 0, c.width, c.height);
+            const thumb = c.toDataURL("image/jpeg", 0.78);
+            THUMB_MAP.set(p.src, thumb);
+            for (const n of universeNodes) {
+              if (n.type === "photo" && n.photo && n.photo.src === p.src && n.img.src !== thumb) {
+                n.img.src = thumb;
+              }
+            }
+          } catch (_) {
+            THUMB_MAP.set(p.src, p.src);
+          }
+        };
+        loader.onerror = () => THUMB_MAP.set(p.src, p.src);
+        loader.src = p.src;
+      });
+    }
+    function getThumbSrc(src) {
+      return THUMB_MAP.get(src) || src;
+    }
 
     function buildUniverse() {
       universeStage.innerHTML = "";
@@ -3571,11 +3809,10 @@
       const vh = window.innerHeight;
       const isMobile = vw < 840;
       lastUniverseMode = isMobile ? "m" : "d";
+      lastUniverseW = vw;
 
       const tilts = [-6.5, 5.2, -4.5, 6.0, 3.8, -5.0, 4.2, -3.5, 5.8, -4.8];
 
-      // 1) DENSE PHOTO LATTICE: 18 staggered photos (desktop) / 14 (mobile) covering ENTIRE viewport!
-      //    Normalized coordinates (nx, ny) span [-0.46, +0.46] wide and [-0.36, +0.44] tall (below snow drip).
       const photoPatternDesktop = [
         [-0.64, -0.58], [-0.14, -0.62], [ 0.36, -0.58], [ 0.66, -0.44],
         [-0.56, -0.18], [-0.08, -0.22], [ 0.44, -0.14], [-0.34,  0.18],
@@ -3598,7 +3835,8 @@
         const el = document.createElement("div");
         el.className = "u-item u-photo";
         const img = document.createElement("img");
-        img.src = photo.src;
+        img.decoding = "async";
+        img.src = getThumbSrc(photo.src);
         img.alt = photo.caption || "3D Photo";
         el.appendChild(img);
 
@@ -3610,12 +3848,16 @@
           x: nx * vw,
           y: ny * vh,
           z: U_Z_MIN + (i / pPattern.length) * U_Z_SPAN,
-          tilt: tilts[i % tilts.length]
+          tilt: tilts[i % tilts.length],
+          lastAlpha: -1,
+          lastZ: -9999,
+          lastPE: "",
+          hidden: false
         };
 
         el.addEventListener("click", (e) => {
           e.stopPropagation();
-          SoundFX.chime(987.77, 0.5, 0.08);
+          SoundFX.chime(987.77, 0.5, 0.1);
           openLightbox(node.photo.src, node.photo.caption);
         });
 
@@ -3623,7 +3865,6 @@
         universeNodes.push(node);
       });
 
-      // 2) DENSE GLOWING WISHES: 32 slots (desktop) / 22 slots (mobile) interleaved smoothly!
       const wishPatternDesktop = [
         [-0.52, -0.68], [-0.02, -0.66], [ 0.48, -0.68], [-0.30, -0.50], [ 0.24, -0.52],
         [-0.68, -0.34], [-0.20, -0.36], [ 0.28, -0.34], [ 0.68, -0.28], [-0.44, -0.16],
@@ -3656,35 +3897,44 @@
           type: "wish",
           x: nx * vw,
           y: ny * vh,
-          z: U_Z_MIN + ((i + 0.5) / wPattern.length) * U_Z_SPAN
+          z: U_Z_MIN + ((i + 0.5) / wPattern.length) * U_Z_SPAN,
+          lastAlpha: -1,
+          lastZ: -9999,
+          hidden: false
         });
       });
 
-      // 3) 34 DETAILED CRYSTAL SVG SNOWFLAKES (like video 00:22–00:28!)
       const randF = mulberry32(88421);
-      const flakeCount = isMobile ? 24 : 36;
+      const flakeCount = isMobile ? 18 : 30;
       for (let i = 0; i < flakeCount; i++) {
-        const sizePx = Math.round(18 + randF() * 34);
+        const sizePx = Math.round(18 + randF() * 30);
         const el = document.createElement("div");
         el.className = "u-item u-flake";
         el.style.width = sizePx + "px";
         el.style.height = sizePx + "px";
-        el.innerHTML = SNOWFLAKE_SVGS[i % SNOWFLAKE_SVGS.length];
+        const fImg = document.createElement("img");
+        fImg.decoding = "async";
+        fImg.src = SNOWFLAKE_SRCS[i % SNOWFLAKE_SRCS.length];
+        fImg.alt = "";
+        el.appendChild(fImg);
         universeStage.appendChild(el);
         universeNodes.push({
           el,
           type: "flake",
-          x: (randF() - 0.5) * vw * 1.55,
-          y: (randF() - 0.5) * vh * 1.38,
+          x: (randF() - 0.5) * vw * 1.5,
+          y: (randF() - 0.5) * vh * 1.32,
           z: U_Z_MIN + (i / flakeCount) * U_Z_SPAN,
           spin: (randF() - 0.5) * 0.35,
-          rot0: randF() * 360
+          rot0: randF() * 360,
+          lastAlpha: -1,
+          lastZ: -9999,
+          hidden: false
         });
       }
 
-      // 4) 18 SOFT GLOWING BOKEH ORBS drifting deep in space
-      for (let i = 0; i < 18; i++) {
-        const sz = Math.round(28 + randF() * 52);
+      const bokehCount = isMobile ? 10 : 16;
+      for (let i = 0; i < bokehCount; i++) {
+        const sz = Math.round(30 + randF() * 52);
         const el = document.createElement("div");
         el.className = "u-item u-bokeh";
         el.style.width = sz + "px";
@@ -3693,9 +3943,12 @@
         universeNodes.push({
           el,
           type: "bokeh",
-          x: (randF() - 0.5) * vw * 1.6,
-          y: (randF() - 0.5) * vh * 1.42,
-          z: U_Z_MIN + ((i + 0.3) / 18) * U_Z_SPAN
+          x: (randF() - 0.5) * vw * 1.55,
+          y: (randF() - 0.5) * vh * 1.35,
+          z: U_Z_MIN + ((i + 0.3) / bokehCount) * U_Z_SPAN,
+          lastAlpha: -1,
+          lastZ: -9999,
+          hidden: false
         });
       }
     }
@@ -3705,18 +3958,19 @@
     window.addEventListener("resize", () => {
       clearTimeout(uResizeTimer);
       uResizeTimer = setTimeout(() => {
-        const nextMode = window.innerWidth < 840 ? "m" : "d";
-        if (nextMode !== lastUniverseMode || currentScene === "universe") {
+        const vw = window.innerWidth;
+        const nextMode = vw < 840 ? "m" : "d";
+        if (nextMode !== lastUniverseMode || Math.abs(vw - lastUniverseW) > 70) {
           buildUniverse();
         }
-      }, 180);
+      }, 220);
     });
 
     universeStage.addEventListener("pointerdown", (e) => {
       uDragging = true;
       uLastX = e.clientX;
       uLastY = e.clientY;
-    });
+    }, { passive: true });
     window.addEventListener("pointermove", (e) => {
       if (currentScene === "universe" && uDragging) {
         uTargetRotY = Math.max(-36, Math.min(36, uTargetRotY + (e.clientX - uLastX) * 0.14));
@@ -3727,28 +3981,36 @@
         mouseNX = (e.clientX / window.innerWidth - 0.5) * 6;
         mouseNY = (e.clientY / window.innerHeight - 0.5) * -5;
       }
-    });
-    window.addEventListener("pointerup", () => { uDragging = false; });
+    }, { passive: true });
+    window.addEventListener("pointerup", () => { uDragging = false; }, { passive: true });
+    window.addEventListener("pointercancel", () => { uDragging = false; }, { passive: true });
 
     function animateUniverse(now) {
+      const ts = now || performance.now();
+      const dtScale = Math.min(3, Math.max(0.4, (ts - lastUTime) / 16.67));
+      lastUTime = ts;
+
       if (currentScene === "universe" && !photoLightbox.classList.contains("open")) {
-        uRotX += (uTargetRotX - uRotX) * 0.06;
-        uRotY += (uTargetRotY - uRotY) * 0.06;
-        const speedBoost = warpContinuous ? 2.8 : 1;
+        const lerp = 1 - Math.pow(0.94, dtScale);
+        uRotX += (uTargetRotX - uRotX) * lerp;
+        uRotY += (uTargetRotY - uRotY) * lerp;
+        const speedBoost = warpContinuous ? 2.6 : 1;
+        const stepZ = U_SPEED * speedBoost * dtScale;
         const vpY = window.innerWidth < 840 ? 12 : 18;
         const panX = uRotY * 8;
         const panY = -uRotX * 6;
-        const tSec = (now || 0) * 0.001;
+        const tSec = ts * 0.001;
 
-        for (const n of universeNodes) {
-          n.z += U_SPEED * speedBoost;
+        for (let i = 0; i < universeNodes.length; i++) {
+          const n = universeNodes[i];
+          n.z += stepZ;
           if (n.z > U_Z_MAX) {
             n.z -= U_Z_SPAN;
             if (n.type === "photo" && RESOLVED_PHOTOS.length > 0) {
               const nextP = RESOLVED_PHOTOS[photoCursor % RESOLVED_PHOTOS.length];
               photoCursor++;
               n.photo = nextP;
-              n.img.src = nextP.src;
+              n.img.src = getThumbSrc(nextP.src);
               n.img.alt = nextP.caption || "3D Photo";
             } else if (n.type === "wish" && CONFIG.wishes.length > 0) {
               n.el.textContent = CONFIG.wishes[wishCursor % CONFIG.wishes.length];
@@ -3759,44 +4021,56 @@
           const ez = n.z + uZoomOffset;
           const depth = U_FOV - ez;
           if (depth < 70 || ez < -1380 || ez > 290) {
-            n.el.style.opacity = 0;
-            n.el.style.pointerEvents = "none";
+            if (!n.hidden) {
+              n.el.style.opacity = "0";
+              n.el.style.pointerEvents = "none";
+              n.lastAlpha = 0;
+              n.lastPE = "none";
+              n.hidden = true;
+            }
             continue;
           }
+          n.hidden = false;
 
           const scale = U_FOV / depth;
           const px = panX + n.x * scale;
           const py = vpY + panY + n.y * scale;
 
-          // Brighter, fuller visibility window so deep layers fill the crimson backdrop richly!
           let alpha = 1;
-          if (ez < -1040) alpha = Math.max(0, (ez + 1380) / 340);
-          else if (ez > 155) alpha = Math.max(0, (290 - ez) / 135);
+          if (ez < -1000) alpha = (ez + 1380) / 380;
+          else if (ez > 150) alpha = (290 - ez) / 140;
+          if (n.type === "flake") alpha *= 0.85;
+          else if (n.type === "bokeh") alpha *= 0.55;
 
-          let blurPx = ez < -860 ? Math.min(3.8, (-860 - ez) / 170) : 0;
-          let zBase = 1500;
-          let rotZ = 0;
-
-          if (n.type === "photo") {
-            rotZ = n.tilt;
-            zBase = 1600;
-          } else if (n.type === "wish") {
-            zBase = 1750; // Keeps wishes glowing cleanly above deep blurred cards
-          } else if (n.type === "flake") {
-            alpha *= 0.85;
-            rotZ = n.rot0 + tSec * 22 * n.spin;
-            zBase = 900;
-          } else if (n.type === "bokeh") {
-            alpha *= 0.34;
-            blurPx = Math.max(blurPx, 3.2);
-            zBase = 400;
+          const qa = Math.round(alpha * 50) / 50;
+          if (qa !== n.lastAlpha) {
+            n.el.style.opacity = qa.toString();
+            n.lastAlpha = qa;
           }
 
-          n.el.style.opacity = alpha.toFixed(3);
-          n.el.style.pointerEvents = n.type === "photo" && alpha > 0.25 ? "auto" : "none";
-          n.el.style.filter = blurPx > 0.25 ? `blur(${blurPx.toFixed(1)}px)` : "none";
-          n.el.style.zIndex = Math.round(zBase + ez);
-          n.el.style.transform = `translate3d(calc(-50% + ${px.toFixed(1)}px), calc(-50% + ${py.toFixed(1)}px), 0) scale(${scale.toFixed(3)}) rotate(${rotZ.toFixed(1)}deg)`;
+          if (n.type === "photo") {
+            const pe = qa > 0.25 ? "auto" : "none";
+            if (pe !== n.lastPE) {
+              n.el.style.pointerEvents = pe;
+              n.lastPE = pe;
+            }
+          }
+
+          const zBase = n.type === "wish" ? 1750 : (n.type === "photo" ? 1600 : (n.type === "flake" ? 900 : 400));
+          const qz = Math.round((zBase + ez) / 20) * 20;
+          if (qz !== n.lastZ) {
+            n.el.style.zIndex = qz;
+            n.lastZ = qz;
+          }
+
+          if (n.type === "photo") {
+            n.el.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) translate(-50%,-50%) scale(${scale.toFixed(3)}) rotate(${n.tilt}deg)`;
+          } else if (n.type === "flake") {
+            const rotZ = n.rot0 + tSec * 20 * n.spin;
+            n.el.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) translate(-50%,-50%) scale(${scale.toFixed(3)}) rotate(${rotZ.toFixed(1)}deg)`;
+          } else {
+            n.el.style.transform = `translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) translate(-50%,-50%) scale(${scale.toFixed(3)})`;
+          }
         }
       }
       requestAnimationFrame(animateUniverse);
@@ -3848,6 +4122,7 @@
 
         if (target === "tree") {
           backNavPill.classList.remove("visible");
+          lastBgTime = performance.now();
           resizeTreeCanvas();
         } else {
           backNavPill.classList.add("visible");
@@ -3855,6 +4130,10 @@
         }
 
         if (target === "gallery") scenes.gallery.scrollTop = 0;
+        if (target === "universe") {
+          prepareUniverseThumbs();
+          lastUTime = performance.now();
+        }
 
         applySpatialZoom(1.0);
         spatialWorld.classList.remove("dive-out");
@@ -3889,11 +4168,11 @@
       btnWarpBoost.classList.toggle("active", warpContinuous);
       triggerWarpBurst(20, 620);
     });
+    setTimeout(() => { try { prepareUniverseThumbs(); } catch (_) {} }, 1200);
+
     const btnMusic = document.getElementById("btnMusic");
     btnMusic.addEventListener("click", () => {
-      const playing = SoundFX.toggle();
-      btnMusic.textContent = playing ? "🔊" : "🔇";
-      btnMusic.classList.toggle("active", playing);
+      SoundFX.toggle();
     });
 
     window.addEventListener("wheel", (e) => {
